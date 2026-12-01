@@ -13,7 +13,7 @@
 - 宿主机：Python 3.12+、uv、Docker Engine（能够运行 Linux 容器）。
 - 适配接口固定为 Harbor 0.26.0。
 - 容器：POSIX shell、tar、curl；需要联网安装隔离的 Python 3.12 运行时与锁定依赖。
-- 准备明确版本的 Terminal-Bench 题集；旧脚本硬编码的外部目录不会自动迁移。
+- 运行公开基准时，准备指定版本的 Terminal-Bench 题集。
 - 在进程环境配置 `DEEPSEEK_API_KEY`、`OPENAI_API_KEY` 或 `ANTHROPIC_API_KEY`，可选相应 `*_BASE_URL`。
   模型路由必须显式传入 `provider/model`。不要把密钥写入命令参数或提交到 Git。
 
@@ -39,7 +39,7 @@ Windows 使用 `.venv-harbor/Scripts/my-pi-eval.exe`。
 
 native-smoke 是本仓库提供的接线测试，只检查容器内的 Agent 能否创建正确文件，不计入 Terminal-Bench 分数。
 正式题集试跑时，把 -p 换成已下载题集中的一道题目录。确认安装、模型访问、原生工具、日志和 verifier 全部可用后再运行整套。
-新评估需要新的 Harbor job；不要调用旧的“跳过已通过题目”脚本来累计成绩。
+新评估使用新的 Harbor job，补跑作为独立尝试记录。
 
 ## 实际运行链
 

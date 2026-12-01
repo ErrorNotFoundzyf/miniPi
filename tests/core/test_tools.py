@@ -1,6 +1,6 @@
 """tools.py 离线测试：schema 生成（装饰期）+ Tool 类能力（执行期）。
 
-无需 API key。测试清单对应 docs/core/01-tool-system-工具系统.md。
+无需 API key。
 """
 
 from typing import Literal
