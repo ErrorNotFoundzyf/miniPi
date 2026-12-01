@@ -147,7 +147,7 @@ class SubagentTaskManager:
             available = ", ".join(sorted(self._manager.subagents)) or "(none)"
             raise ValueError(f"Unknown subagent '{subagent_type}'. Available: {available}")
         parent_path = getattr(self._parent.session, "path", None)
-        parent_dir = parent_path.parent if parent_path else Path(tempfile.gettempdir()) / "my-pi-agent"
+        parent_dir = parent_path.parent if parent_path else Path(tempfile.gettempdir()) / "miniPi-agent"
 
         # 第二步：创建独立 Session
         child_session = Session( # 子代理的创建，创建独立的session

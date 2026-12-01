@@ -976,7 +976,7 @@ wheels = [
 ]
 
 [[package]]
-name = "my-pi-agent"
+name = "minipi-agent"
 version = "0.2.0"
 source = { editable = "." }
 dependencies = [

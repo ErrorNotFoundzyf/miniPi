@@ -7,6 +7,8 @@ __pycache__/
 .coverage
 htmlcov/
 .my_agent_core/
+.miniPi-agent/
+.my-pi-agent/
 .ruff_cache/
 
 # 本地工具配置（Claude Code / Codex / Superpowers / MCP / Pi）
@@ -27,15 +29,15 @@ skills-lock.json
 CLAUDE.md
 AGENTS.md
 /docs/
-/my-pi-eval/results/
+/miniPi-eval/results/
 
 # 评测临时运行日志与 PID 状态文件
 *.log
 *.pid
 *.flag
 jobs/
-my-pi-eval/jobs/
-my-pi-eval/cache/
+miniPi-eval/jobs/
+miniPi-eval/cache/
 .worktrees/
 .worktrees
 

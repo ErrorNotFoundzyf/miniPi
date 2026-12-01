@@ -23,9 +23,9 @@ def test_generate_launcher_scripts(tmp_path: Path):
     assert sh_file.exists()
 
     cmd_content = cmd_file.read_text(encoding="utf-8")
-    assert "my-agent.js" in cmd_content
+    assert "miniPi-agent.js" in cmd_content
     assert "%*" in cmd_content
 
     sh_content = sh_file.read_text(encoding="utf-8")
-    assert "my-agent.js" in sh_content
+    assert "miniPi-agent.js" in sh_content
     assert '"$@"' in sh_content

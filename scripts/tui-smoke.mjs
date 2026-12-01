@@ -1,6 +1,6 @@
 // Exercise real rendering with scripted events; no API key or Python backend.
-import { KernelBridge } from "../my-pi-tui/dist/bridge/kernel-bridge.js";
-import { InteractiveMode } from "../my-pi-tui/dist/interactive/interactive-mode.js";
+import { KernelBridge } from "../miniPi-tui/dist/bridge/kernel-bridge.js";
+import { InteractiveMode } from "../miniPi-tui/dist/interactive/interactive-mode.js";
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const bridge = new KernelBridge({ request: async () => ({}), on() {}, off() {} });

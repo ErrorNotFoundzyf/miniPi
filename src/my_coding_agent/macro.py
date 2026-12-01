@@ -170,7 +170,7 @@ class MacroEngine:
         if file_path is None:
             search_dirs = [
                 self.workspace / ".agents" / "skills",
-                self.workspace / ".my-pi-agent" / "skills",
+                self.paths.project_skills_dir(self.workspace),
                 self.workspace / "skills",
                 self.paths.skills_dir,
                 self.paths.agents_home / "skills",
@@ -243,7 +243,7 @@ class MacroEngine:
         if file_path is None:
             search_dirs = [
                 self.workspace / "prompts",
-                self.workspace / ".my-pi-agent" / "prompts",
+                self.paths.project_agent_dir(self.workspace) / "prompts",
                 self.workspace / ".agents" / "prompts",
                 self.paths.prompts_dir,
                 self.paths.agents_home / "prompts",

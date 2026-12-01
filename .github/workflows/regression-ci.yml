@@ -32,17 +32,17 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run build
-          MINIPI_E2E_PYTHON="$PWD/.venv/bin/python" node --test my-pi-tui/test/escape-e2e.test.js
+          MINIPI_E2E_PYTHON="$PWD/.venv/bin/python" node --test miniPi-tui/test/escape-e2e.test.js
       - name: Run deterministic evaluation tests
         run: |
           uv run --no-sync python -m pytest tests/eval \
             tests/coding/test_bash_tool.py::test_bash_token_only_terminates_an_active_process_once
       - name: Replay scripted cases
         run: |
-          uv run --no-sync python my-pi-eval/scripts/run_regression.py run \
-            --case my-pi-eval/cases/fresh-verification \
-            --case my-pi-eval/cases/bash-pipefail \
-            --case my-pi-eval/cases/bash-timeout-output \
+          uv run --no-sync python miniPi-eval/scripts/run_regression.py run \
+            --case miniPi-eval/cases/fresh-verification \
+            --case miniPi-eval/cases/bash-pipefail \
+            --case miniPi-eval/cases/bash-timeout-output \
             --output .my_agent_core/ci-offline
       - name: Upload offline scorecard
         if: '!cancelled()'

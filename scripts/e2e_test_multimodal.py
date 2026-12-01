@@ -61,7 +61,7 @@ async def run_e2e_test():
     print("🚀 Starting End-to-End Multimodal Image Pipeline Test")
     print("=" * 60)
 
-    temp_dir = Path(tempfile.mkdtemp(prefix="my_pi_e2e_"))
+    temp_dir = Path(tempfile.mkdtemp(prefix="minipi_e2e_"))
     try:
         # ---------------------------------------------------------
         # Step 1: Create a real 4K test image (3840x2160)

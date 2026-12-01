@@ -9,13 +9,13 @@ from copy import deepcopy
 import pytest
 
 from my_coding_agent.run_report import VerificationState
-from my_pi_eval import regression
-from my_pi_eval.regression import CASES_DIR, compare, main
-from my_pi_eval.regression_case import capture_draft, digest_files, files_in, load_case, write_json
-from my_pi_eval.regression_run import (
+from minipi_eval import regression
+from minipi_eval.regression import CASES_DIR, compare, main
+from minipi_eval.regression_case import capture_draft, digest_files, files_in, load_case, write_json
+from minipi_eval.regression_run import (
     BASH_SOURCE_PATH, SOURCE_ROOT, BashBaseline, collect_harbor, harbor_command, oracle_for, prepare_task, run_offline,
 )
-from my_pi_eval.regression_verify import verify
+from minipi_eval.regression_verify import verify
 
 
 CASE_DIR = CASES_DIR / "fresh-verification"
@@ -55,7 +55,7 @@ def test_cli_runs_both_scripted_paths_and_keeps_separate_evidence(tmp_path):
 
 
 def test_capture_from_index_checks_fingerprint_and_copies_no_raw_trace(tmp_path):
-    from my_pi_eval.regression_evidence import index_attempt
+    from minipi_eval.regression_evidence import index_attempt
 
     attempt = tmp_path / "attempt"
     logs = attempt / "agent"
@@ -224,7 +224,7 @@ def test_live_task_keeps_oracle_and_scripts_outside_agent_image(tmp_path):
     assert not (task / "environment" / "workspace" / "case.json").exists()
     assert (task / "tests" / "oracle.json").is_file()
     command = harbor_command("harbor", task, tmp_path / "jobs", "deepseek/model", case, tmp_path / "runtime")
-    assert "my_pi_eval.installed:MyPiInstalledAgent" in command
+    assert "minipi_eval.installed:MiniPiInstalledAgent" in command
     assert "--skip-model-parsing-and-provider-mapping" in command
     assert command[-2:] == ["--agent-kwarg", 'verification_command="python -I -B check.py"']
     assert command[command.index("--max-retries") + 1] == "0"

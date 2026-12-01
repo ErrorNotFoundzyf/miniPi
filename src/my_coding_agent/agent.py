@@ -68,12 +68,10 @@ class CodingAgent:
         all_tools = [*extra_tools, *coding_tools]
 
         # 2. 自动生成或应用系统提示词（全量融合所有激活工具）
-        global_agents = (
-            (Path.home() / ".my-pi-agent" / "AGENTS.md")
-            if (Path.home() / ".my-pi-agent" / "AGENTS.md").is_file()
-            else (
-                (Path.home() / ".agents" / "AGENTS.md") if (Path.home() / ".agents" / "AGENTS.md").is_file() else None
-            )
+        paths = AgentPaths()
+        global_agents = next(
+            (path for path in (paths.home / "AGENTS.md", paths.agents_home / "AGENTS.md") if path.is_file()),
+            None,
         )
         effective_prompt = (
             system_prompt
@@ -91,11 +89,10 @@ class CodingAgent:
             resolve_model_context_window(getattr(getattr(llm, "config", None), "model", None) or ""),
         )
         if "memory_dir" not in kw:
-            proj_mem = self.workspace / ".my-pi-agent" / "memory"
+            proj_mem = paths.project_agent_dir(self.workspace) / "memory"
             if proj_mem.is_dir():
                 kw["memory_dir"] = proj_mem
             else:
-                paths = AgentPaths()
                 paths.memory_dir.mkdir(parents=True, exist_ok=True)
                 kw["memory_dir"] = paths.memory_dir
 

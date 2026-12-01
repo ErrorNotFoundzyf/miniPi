@@ -13,16 +13,16 @@ def test_find_tui_entry_in_dev_workspace():
     entry = find_tui_entry()
     assert entry is not None
     assert entry.exists()
-    assert entry.name == "my-agent.js"
+    assert entry.name == "miniPi-agent.js"
 
 
 def test_cli_help_flag_displays_usage(capsys):
-    with patch.object(sys, "argv", ["my-pi-agent", "--help"]):
+    with patch.object(sys, "argv", ["miniPi-agent", "--help"]):
         code = main(["--help"])
         # If node exists, it delegates to node --help or prints local help
         # Either way code is 0 or delegated
         out = capsys.readouterr().out
-        assert code == 0 or "Usage" in out or "my-agent" in out or "my-pi-agent" in out
+        assert code == 0 or "Usage" in out or "my-agent" in out or "miniPi-agent" in out
 
 
 def test_cli_missing_node_outputs_friendly_guide(capsys):
