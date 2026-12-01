@@ -36,8 +36,8 @@ jobs:
         run: |
           bash_path="$(cygpath -m "${BASH%.exe}.exe")"
           test -f "$bash_path"
-          PI_BASH_PATH="$bash_path" uv run --no-sync python my-pi-eval/scripts/run_regression.py run \
-            --case my-pi-eval/cases/bash-cancellation --trials 3 \
+          PI_BASH_PATH="$bash_path" uv run --no-sync python miniPi-eval/scripts/run_regression.py run \
+            --case miniPi-eval/cases/bash-cancellation --trials 3 \
             --output .my_agent_core/ci-windows
       - name: Upload cancellation report
         if: '!cancelled()'
@@ -73,7 +73,7 @@ jobs:
         run: |
           uv sync --locked
           uv venv --python 3.12 "$RUNNER_TEMP/harbor"
-          uv pip install --python "$RUNNER_TEMP/harbor/bin/python" ./my-pi-eval
+          uv pip install --python "$RUNNER_TEMP/harbor/bin/python" ./miniPi-eval
       - name: Run both live arms
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
@@ -82,10 +82,10 @@ jobs:
             echo "::error::Set DEEPSEEK_API_KEY in the regression-live GitHub environment."
             exit 2
           fi
-          runner=my-pi-eval/scripts/run_regression.py
+          runner=miniPi-eval/scripts/run_regression.py
           output=.my_agent_core/ci-live
           common=(--mode live --model deepseek/deepseek-flash --trials 3
-                  --case my-pi-eval/cases/bash-pipefail --harbor "$RUNNER_TEMP/harbor/bin/harbor")
+                  --case miniPi-eval/cases/bash-pipefail --harbor "$RUNNER_TEMP/harbor/bin/harbor")
           before=0
           uv run --no-sync python "$runner" run "${common[@]}" \
             --baseline-bash pipefail-pre-fix --output "$output/before" || before=$?

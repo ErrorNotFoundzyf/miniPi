@@ -1,5 +1,5 @@
 from unittest.mock import MagicMock, patch
-from my_pi_eval.cli import build_harbor_command, check_docker_environment
+from minipi_eval.cli import build_harbor_command, check_docker_environment
 
 
 def test_build_harbor_command():
@@ -13,7 +13,7 @@ def test_build_harbor_command():
     assert "-p" in cmd
     assert "/path/to/task" in cmd
     assert "--agent" in cmd
-    assert "my_pi_eval.agent:MyPiAgent" in cmd
+    assert "minipi_eval.agent:MiniPiAgent" in cmd
     assert "-m" in cmd
     assert "deepseek/deepseek-chat" in cmd
     assert "-n" in cmd
@@ -42,17 +42,17 @@ def test_check_docker_environment_not_installed(mock_run):
 
 
 def test_native_mode_selects_installed_adapter(monkeypatch):
-    from my_pi_eval import cli
+    from minipi_eval import cli
 
     monkeypatch.setattr(cli, "check_docker_environment", lambda: True)
     launched = MagicMock(return_value=MagicMock(returncode=0))
     monkeypatch.setattr(cli.subprocess, "run", launched)
     assert cli.main(["--mode", "native", "-p", "task", "-m", "deepseek/deepseek-chat"]) == 0
-    assert "my_pi_eval.installed:MyPiInstalledAgent" in launched.call_args.args[0]
+    assert "minipi_eval.installed:MiniPiInstalledAgent" in launched.call_args.args[0]
 
 
 def test_missing_docker_stops_before_launch(monkeypatch):
-    from my_pi_eval import cli
+    from minipi_eval import cli
 
     monkeypatch.setattr(cli, "check_docker_environment", lambda: False)
     launched = MagicMock()

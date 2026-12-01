@@ -1,0 +1,26 @@
+{
+  "name": "minipi-tui",
+  "version": "0.2.0",
+  "description": "TypeScript terminal interface for MiniPi",
+  "type": "module",
+  "bin": {
+    "miniPi-tui": "./bin/miniPi-agent.js",
+    "my-agent": "./bin/miniPi-agent.js",
+    "my-agent-tui": "./bin/miniPi-agent.js"
+  },
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test test/*.test.js",
+    "start": "node bin/miniPi-agent.js"
+  },
+  "dependencies": {
+    "@earendil-works/pi-tui": "^0.85.1",
+    "chalk": "^5.4.1",
+    "marked": "^15.0.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2"
+  }
+}

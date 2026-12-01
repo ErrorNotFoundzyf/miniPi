@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "my-pi-agent"
+name = "minipi-agent"
 version = "0.2.0"
 description = "MiniPi local coding agent runtime"
 readme = "README.md"
@@ -21,7 +21,7 @@ dependencies = [
 ]
 
 [project.scripts]
-my-pi-agent = "my_coding_agent.cli:main"
+miniPi-agent = "my_coding_agent.cli:main"
 
 [dependency-groups]
 dev = [
@@ -40,7 +40,7 @@ packages = [
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["src", "my-pi-eval/src", "."]
+pythonpath = ["src", "miniPi-eval/src", "."]
 testpaths = ["tests"]
 addopts = "-ra -q --import-mode=importlib"
 
@@ -53,4 +53,4 @@ select = ["E", "F"]
 ignore = ["E501"]
 
 [tool.pyright]
-extraPaths = ["src", "my-pi-eval/src", "."]
+extraPaths = ["src", "miniPi-eval/src", "."]

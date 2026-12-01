@@ -11,7 +11,7 @@ import pytest
 
 pytest.importorskip("harbor", reason="Run installed-adapter tests in the separate Harbor environment")
 
-from my_pi_eval.installed import MyPiInstalledAgent, create_source_bundle
+from minipi_eval.installed import MiniPiInstalledAgent, create_source_bundle
 
 
 def test_bundle_contains_only_native_source_and_lock(tmp_path):
@@ -39,7 +39,7 @@ def test_bundle_contains_only_native_source_and_lock(tmp_path):
 
 def test_adapter_starts_native_process_without_bridged_tools(tmp_path, monkeypatch):
     monkeypatch.setenv("DEEPSEEK_API_KEY", "offline-test-key")
-    adapter = MyPiInstalledAgent(logs_dir=tmp_path / "logs", model_name="deepseek/deepseek-chat")
+    adapter = MiniPiInstalledAgent(logs_dir=tmp_path / "logs", model_name="deepseek/deepseek-chat")
     environment = SimpleNamespace(upload_file=AsyncMock(), exec=AsyncMock(), default_user=None)
     adapter.exec_as_agent = AsyncMock()
     asyncio.run(adapter.run("Quoted task: 'hello'\nsecond line", environment, SimpleNamespace()))
@@ -62,7 +62,7 @@ def test_install_uses_locked_isolated_runtime_and_records_source(tmp_path):
         directory.mkdir(parents=True)
         (directory / "__init__.py").write_text("")
     logs = tmp_path / "logs"
-    adapter = MyPiInstalledAgent(logs_dir=logs, source_root=source)
+    adapter = MiniPiInstalledAgent(logs_dir=logs, source_root=source)
     adapter.exec_as_root = AsyncMock()
     environment = SimpleNamespace(upload_file=AsyncMock(), default_user=None)
     asyncio.run(adapter.install(environment))

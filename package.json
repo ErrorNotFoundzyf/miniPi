@@ -1,25 +1,25 @@
 {
-  "name": "my-pi-agent",
+  "name": "minipi-agent",
   "version": "0.2.0",
   "description": "MiniPi coding agent terminal interface",
   "type": "module",
   "bin": {
-    "my-pi-agent": "my-pi-tui/bin/my-agent.js",
-    "my-agent": "my-pi-tui/bin/my-agent.js"
+    "miniPi-agent": "miniPi-tui/bin/miniPi-agent.js",
+    "my-agent": "miniPi-tui/bin/miniPi-agent.js"
   },
   "workspaces": [
-    "my-pi-tui"
+    "miniPi-tui"
   ],
   "scripts": {
-    "start": "node my-pi-tui/bin/my-agent.js",
-    "build": "npm run build --prefix my-pi-tui",
-    "test": "npm test --prefix my-pi-tui",
-    "prepack": "npm run build --prefix my-pi-tui"
+    "start": "node miniPi-tui/bin/miniPi-agent.js",
+    "build": "npm run build --prefix miniPi-tui",
+    "test": "npm test --prefix miniPi-tui",
+    "prepack": "npm run build --prefix miniPi-tui"
   },
   "files": [
-    "my-pi-tui/dist",
-    "my-pi-tui/bin",
-    "my-pi-tui/package.json",
+    "miniPi-tui/dist",
+    "miniPi-tui/bin",
+    "miniPi-tui/package.json",
     "src/**/*.py",
     "pyproject.toml",
     "README.md"

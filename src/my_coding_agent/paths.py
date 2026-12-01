@@ -2,22 +2,21 @@
 
 from __future__ import annotations
 
-import os
 import re
 from dataclasses import dataclass, field
 from hashlib import sha256
 from pathlib import Path
+
+from my_agent_llm.auth.paths import agent_data_dir, default_agent_home
 
 __all__ = ["AgentPaths"]
 
 
 @dataclass(frozen=True, slots=True)
 class AgentPaths:
-    """集中解析与管理 my-pi-agent 的全局与项目级路径。"""
+    """集中解析与管理 miniPi-agent 的全局与项目级路径。"""
 
-    home: Path = field(
-        default_factory=lambda: Path(os.environ.get("MY_AGENT_HOME") or (Path.home() / ".my-pi-agent")).resolve()
-    )
+    home: Path = field(default_factory=default_agent_home)
     agents_home: Path = field(default_factory=lambda: (Path.home() / ".agents").resolve())
 
     # ── 全局资源路径 ──
@@ -63,7 +62,7 @@ class AgentPaths:
 
     # ── 项目局部路径 ──
     def project_agent_dir(self, cwd: Path) -> Path:
-        return cwd / ".my-pi-agent"
+        return agent_data_dir(cwd)
 
     def project_settings_path(self, cwd: Path) -> Path:
         return self.project_agent_dir(cwd) / "settings.json"

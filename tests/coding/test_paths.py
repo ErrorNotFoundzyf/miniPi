@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from my_agent_llm.auth.manager import AuthManager
 from my_coding_agent.paths import AgentPaths
 
 
@@ -18,17 +19,17 @@ def test_agent_paths_default_home(monkeypatch: pytest.MonkeyPatch, tmp_path: Pat
     monkeypatch.setattr(Path, "home", lambda: resolved_tmp)
 
     paths = AgentPaths()
-    assert paths.home == resolved_tmp / ".my-pi-agent"
+    assert paths.home == resolved_tmp / ".miniPi-agent"
     assert paths.agents_home == resolved_tmp / ".agents"
-    assert paths.auth_path == resolved_tmp / ".my-pi-agent" / "auth.json"
-    assert paths.auth_lock_path == resolved_tmp / ".my-pi-agent" / "auth.json.lock"
-    assert paths.settings_path == resolved_tmp / ".my-pi-agent" / "settings.json"
-    assert paths.sessions_dir == resolved_tmp / ".my-pi-agent" / "sessions"
-    assert paths.skills_dir == resolved_tmp / ".my-pi-agent" / "skills"
-    assert paths.prompts_dir == resolved_tmp / ".my-pi-agent" / "prompts"
-    assert paths.themes_dir == resolved_tmp / ".my-pi-agent" / "themes"
-    assert paths.extensions_dir == resolved_tmp / ".my-pi-agent" / "extensions"
-    assert paths.logs_dir == resolved_tmp / ".my-pi-agent" / "logs"
+    assert paths.auth_path == resolved_tmp / ".miniPi-agent" / "auth.json"
+    assert paths.auth_lock_path == resolved_tmp / ".miniPi-agent" / "auth.json.lock"
+    assert paths.settings_path == resolved_tmp / ".miniPi-agent" / "settings.json"
+    assert paths.sessions_dir == resolved_tmp / ".miniPi-agent" / "sessions"
+    assert paths.skills_dir == resolved_tmp / ".miniPi-agent" / "skills"
+    assert paths.prompts_dir == resolved_tmp / ".miniPi-agent" / "prompts"
+    assert paths.themes_dir == resolved_tmp / ".miniPi-agent" / "themes"
+    assert paths.extensions_dir == resolved_tmp / ".miniPi-agent" / "extensions"
+    assert paths.logs_dir == resolved_tmp / ".miniPi-agent" / "logs"
 
 
 def test_agent_paths_custom_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
@@ -36,6 +37,24 @@ def test_agent_paths_custom_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path)
     monkeypatch.setenv("MY_AGENT_HOME", str(custom_home))
     paths = AgentPaths()
     assert paths.home == custom_home.resolve()
+
+
+def test_existing_agent_paths_are_reused_until_renamed(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.delenv("MY_AGENT_HOME", raising=False)
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    workspace = tmp_path / "workspace"
+    for parent in (tmp_path, workspace):
+        (parent / ".my-pi-agent").mkdir(parents=True)
+
+    paths = AgentPaths()
+    assert paths.home == (tmp_path / ".my-pi-agent").resolve()
+    assert AuthManager().auth_path == paths.auth_path
+    assert paths.project_agent_dir(workspace) == workspace / ".my-pi-agent"
+
+    for parent in (tmp_path, workspace):
+        (parent / ".my-pi-agent").rename(parent / ".miniPi-agent")
+    assert AgentPaths().home == (tmp_path / ".miniPi-agent").resolve()
+    assert paths.project_agent_dir(workspace) == workspace / ".miniPi-agent"
 
 
 def test_agent_paths_explicit_init(tmp_path: Path) -> None:
@@ -115,9 +134,9 @@ def test_default_session_path(tmp_path: Path) -> None:
 def test_project_local_paths(tmp_path: Path) -> None:
     paths = AgentPaths(home=tmp_path / "agent_home")
     cwd = tmp_path / "workspace"
-    assert paths.project_agent_dir(cwd) == cwd / ".my-pi-agent"
-    assert paths.project_settings_path(cwd) == cwd / ".my-pi-agent" / "settings.json"
-    assert paths.project_skills_dir(cwd) == cwd / ".my-pi-agent" / "skills"
+    assert paths.project_agent_dir(cwd) == cwd / ".miniPi-agent"
+    assert paths.project_settings_path(cwd) == cwd / ".miniPi-agent" / "settings.json"
+    assert paths.project_skills_dir(cwd) == cwd / ".miniPi-agent" / "skills"
     assert paths.project_agents_skills_dir(cwd) == cwd / ".agents" / "skills"
 
 

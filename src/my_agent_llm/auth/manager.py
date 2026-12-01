@@ -1,4 +1,4 @@
-"""AuthManager: 管理 ~/.my-pi-agent/auth.json 的线程与进程安全凭据中心。"""
+"""AuthManager: 管理 ~/.miniPi-agent/auth.json 的线程与进程安全凭据中心。"""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from typing import Any
 from filelock import FileLock  # pyright: ignore[reportMissingImports]
 import httpx
 
+from my_agent_llm.auth.paths import default_agent_home
 from my_agent_llm.auth.schema import (
     ApiKeyCredential,
     AuthStore,
@@ -28,11 +29,11 @@ __all__ = [
 
 DEFAULT_ANTIGRAVITY_CLIENT_ID = os.environ.get(
     "ANTIGRAVITY_CLIENT_ID",
-    "my-pi-agent-desktop-client-id",
+    "miniPi-agent-desktop-client-id",
 )
 DEFAULT_ANTIGRAVITY_CLIENT_SECRET = os.environ.get(
     "ANTIGRAVITY_CLIENT_SECRET",
-    "my-pi-agent-desktop-client-secret",
+    "miniPi-agent-desktop-client-secret",
 )
 GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
 
@@ -52,11 +53,7 @@ class AuthManager:
         if auth_path:
             self.auth_path = Path(auth_path).resolve()
         else:
-            home = Path(
-                os.environ.get("MY_AGENT_HOME")
-                or Path(os.environ.get("USERPROFILE") or os.environ.get("HOME") or "~").expanduser() / ".my-pi-agent"
-            ).resolve()
-            self.auth_path = home / "auth.json"
+            self.auth_path = default_agent_home() / "auth.json"
 
         if lock_path:
             self.lock_path = Path(lock_path).resolve()

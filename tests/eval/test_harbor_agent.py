@@ -1,18 +1,18 @@
 # pyright: reportMissingImports=false
 import pytest
 from unittest.mock import AsyncMock, MagicMock
-from my_pi_eval.agent import MyPiAgent
+from minipi_eval.agent import MiniPiAgent
 
 
-def test_my_pi_agent_metadata():
-    agent = MyPiAgent()
-    assert agent.name() == "my-pi-agent"
+def test_minipi_agent_metadata():
+    agent = MiniPiAgent()
+    assert agent.name() == "miniPi-agent"
     assert agent.version() == "0.2.0"
 
 
 @pytest.mark.anyio
-async def test_my_pi_agent_run_execution(tmp_path):
-    agent = MyPiAgent()
+async def test_minipi_agent_run_execution(tmp_path):
+    agent = MiniPiAgent()
     fake_env = MagicMock()
     fake_context = MagicMock()
     fake_context.model = "fake-model"
@@ -35,7 +35,7 @@ async def test_my_pi_agent_run_execution(tmp_path):
 
 
 def test_resolve_eval_llm_deepseek_env(monkeypatch):
-    from my_pi_eval.agent import resolve_eval_llm
+    from minipi_eval.agent import resolve_eval_llm
 
     monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-fake-deepseek-key")
     llm = resolve_eval_llm("deepseek/deepseek-chat")
@@ -46,8 +46,8 @@ def test_resolve_eval_llm_deepseek_env(monkeypatch):
 
 
 def test_resolve_eval_llm_missing_key_raises(monkeypatch):
-    from my_pi_eval.agent import resolve_eval_llm
+    from minipi_eval.agent import resolve_eval_llm
 
     monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
-    with pytest.raises(ValueError, match="my-pi-eval/.env"):
+    with pytest.raises(ValueError, match="miniPi-eval/.env"):
         resolve_eval_llm("deepseek/deepseek-chat")

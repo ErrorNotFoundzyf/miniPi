@@ -9,7 +9,7 @@ param(
 $ErrorActionPreference = "Stop"
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $pythonExecutable = Join-Path $repoRoot ".venv/Scripts/python.exe"
-$entryPoint = Join-Path $repoRoot "my-pi-tui/bin/my-agent.js"
+$entryPoint = Join-Path $repoRoot "miniPi-tui/bin/miniPi-agent.js"
 $localAgentHome = if ($env:MY_AGENT_HOME) {
     [IO.Path]::GetFullPath($env:MY_AGENT_HOME)
 } else {
@@ -19,7 +19,7 @@ $localAgentHome = if ($env:MY_AGENT_HOME) {
 if (-not (Test-Path -LiteralPath $pythonExecutable)) {
     throw "Python environment missing. Run uv sync from the repository root first."
 }
-if (-not (Test-Path -LiteralPath (Join-Path $repoRoot "my-pi-tui/dist/app.js"))) {
+if (-not (Test-Path -LiteralPath (Join-Path $repoRoot "miniPi-tui/dist/app.js"))) {
     throw "TUI build missing. Run npm install and npm run build first."
 }
 
@@ -40,9 +40,9 @@ $env:MY_AGENT_HOME = $localAgentHome
 $env:DEEPSEEK_BASE_URL = "https://api.deepseek.com"
 $env:PYTHONUTF8 = "1"
 Set-Location -LiteralPath $repoRoot
-$Host.UI.RawUI.WindowTitle = "minPi - DeepSeek"
+$Host.UI.RawUI.WindowTitle = "MiniPi - DeepSeek"
 
-Write-Host "minPi / DeepSeek 官方 API" -ForegroundColor Cyan
+Write-Host "MiniPi / DeepSeek 官方 API" -ForegroundColor Cyan
 Write-Host "模型: $Model | Node: $nodeVersion | 权限模式: review"
 Write-Host "本地数据: $localAgentHome"
 Write-Host "首次体验建议: 请用一句话介绍你自己，不要调用工具。"
