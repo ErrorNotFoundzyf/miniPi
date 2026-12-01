@@ -50,7 +50,7 @@ function parseArgs() {
       options.newSession = true;
     } else if (arg === "-h" || arg === "--help") {
       console.log(`
-minPi — a Pi-inspired terminal coding agent
+MiniPi — a Pi-inspired terminal coding agent
 
 Usage:
   my-agent [options] [prompt]
@@ -65,6 +65,7 @@ Options:
   --no-session            内存无痕沙箱模式 (不持久化 session 文件)
   -d, --debug             启用事件级 Debug 日志落盘模式
   -w, --workspace <dir>   指定工作区目录 (默认: 当前目录)
+  --python-executable <path>  指定 Python 内核的解释器
   --mode <mode>           权限安全模式: review (默认) | yolo | strict
   -h, --help              查看帮助说明
 `);
