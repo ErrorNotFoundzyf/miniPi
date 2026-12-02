@@ -15,10 +15,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/minipi-terminal.png" width="840" alt="MiniPi 终端回放展示 Bash 超时及超时前保留的诊断信息">
+  <img src="assets/minipi-terminal.png" width="840" alt="miniPi 终端截图，展示工具调用、模型回复和上下文占用">
 </p>
 
-MiniPi 在本地工作区运行。它能读写文件、搜索代码和执行 Bash，并在 TUI 中流式显示模型输出与工具进度。上图由 TUI 渲染固定演示事件，其中的 Bash 诊断来自本仓库的离线回放。
+MiniPi 在本地工作区运行。它能读写文件、搜索代码和执行 Bash，并在 TUI 中流式显示模型输出与工具进度。上图展示了 miniPi 使用 DeepSeek Flash 时的工具调用、模型回复和上下文占用。
 
 ## 快速开始
 
